@@ -274,6 +274,18 @@ const PROVEEDORES: [string, string][] = [
     "Notion / Correo Corporativo",
     "Herramientas internas utilizadas para la gestión administrativa de proyectos, documentación y atención de soporte al cliente (ej. fpardo@prisma-latam.com).",
   ],
+  [
+    "Sentry",
+    "El registro de los errores de la plataforma. Recibe el identificador del usuario y el de su empresa, y datos técnicos de cada error, sin nombres ni correos. Dónde: Estados Unidos.",
+  ],
+  [
+    "PostHog",
+    "La medición del uso de la plataforma. Recibe el identificador del usuario y el de su empresa, y datos técnicos del navegador, sin nombres, correos ni la dirección IP. Dónde: Estados Unidos.",
+  ],
+  [
+    "Google (Google Workspace)",
+    "El correo de PRISMA LATAM, que incluye el buzón datospersonales@prisma-latam.com. Recibe la aceptación de los términos de cada usuario, con su nombre y su correo; los pedidos de los titulares de los datos; y los avisos de incidentes de los clientes y el correo con los representantes y contactos de cada cliente. Dónde: Google LLC es de Estados Unidos; según su acuerdo de datos, puede tratarlos en cualquier país donde Google o sus proveedores tengan instalaciones.",
+  ],
 ];
 
 export default function PoliticaPrivacidad() {
