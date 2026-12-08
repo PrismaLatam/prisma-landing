@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Space Grotesk sale del repo, igual que en la app (Prisma-V2.0): la versión variable (pesos 300 a
+// 700), subconjunto latino. Con next/font/google el build en Netlify fallaba con Turbopack al
+// procesar lo que devuelve Google Fonts; así no depende de Google al armar el sitio.
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
+  style: "normal",
+  display: "swap",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
