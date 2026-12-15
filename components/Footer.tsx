@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, SITE_URL, LINKEDIN_URL } from "@/lib/config";
 
 export function Footer() {
   return (
-    <footer id="contacto" className="scroll-mt-20 border-t border-slate-100 py-12">
+    <footer id="contacto" className="scroll-mt-24 border-t border-slate-100 py-12">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 sm:flex-row sm:items-center sm:justify-between">
         <Logo />
         <div className="flex flex-col gap-2 text-sm text-slate-600 sm:items-end">

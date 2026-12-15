@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+/* Tokens del manual de marca (docs/arquitectura/marca.md de Prisma V2.0). */
 @theme {
   --color-ink: #0f172a;
   --color-teal-brand: #0891b2;
+  /* Teal para texto y enlaces sobre blanco (5,4:1). El Teal del manual no alcanza en texto chico. */
+  --color-teal-text: #0e7490;
+  /* Cyan: solo sobre Ink. Nunca texto ni ícono solo sobre blanco. */
   --color-cyan-brand: #06b6d4;
   --color-success: #059669;
   --color-warning: #d97706;
@@ -10,12 +14,114 @@
   --font-sans: var(--font-space-grotesk), sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: #ffffff;
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* Foco del teclado: anillo Teal de 2 px en todo lo que se puede tocar. */
+:focus-visible {
+  outline: 2px solid var(--color-teal-brand);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Hero: el único movimiento de la página, una sola vez al cargar.
+   1. Los archivos aparecen dispersos.
+   2. Llega la luz difusa al prisma.
+   3. El prisma enciende sus capas en orden (como la espera de la app
+      mientras lee un PDF).
+   4. Sale la luz ordenada y se llena el cuadro, fila por fila.
+   El estado final es el estilo base: con movimiento reducido se ve
+   directamente, quieto.
+   ------------------------------------------------------------------ */
+
+.pb-layer {
+  opacity: var(--o, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-anim {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+  }
+
+  .pb-chip {
+    animation-name: pb-chip-in;
+    animation-delay: var(--d, 0s);
+  }
+
+  .pb-beam-in {
+    animation-name: pb-fade;
+    animation-delay: 0.55s;
+    animation-duration: 0.6s;
+  }
+
+  .pb-layer {
+    animation-name: pb-layer-on;
+  }
+  .pb-layer-1 {
+    animation-delay: 0.9s;
+  }
+  .pb-layer-2 {
+    animation-delay: 1.1s;
+  }
+  .pb-layer-3 {
+    animation-delay: 1.3s;
+  }
+
+  .pb-beam-out {
+    animation-name: pb-fade;
+    animation-delay: 1.45s;
+  }
+
+  .pb-row {
+    animation-name: pb-row-in;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+@keyframes pb-chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pb-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pb-layer-on {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: var(--o, 1);
+  }
+}
+
+@keyframes pb-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

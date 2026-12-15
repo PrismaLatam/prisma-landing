@@ -7,8 +7,8 @@ import { DemoButton } from "./DemoButton";
 import { LoginButton } from "./LoginButton";
 
 const LINKS = [
-  { href: "/#problema", label: "El problema" },
-  { href: "/#producto", label: "Producto" },
+  { href: "/#que-resuelve", label: "Qué resuelve" },
+  { href: "/#paises", label: "Países" },
   { href: "/#para-quien", label: "Para quién" },
   { href: "/#contacto", label: "Contacto" },
 ];

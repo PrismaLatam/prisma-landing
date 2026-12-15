@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.prisma-latam.com"),
   title: "PRISMA · Todo tu programa de seguros en una sola vista",
   description:
-    "Organiza, visualiza y gestiona tu programa de seguros empresariales. Extracción automática de pólizas, vencimientos, TCOR y recomendaciones en una sola plataforma.",
+    "Gestiona tu programa de seguros empresariales en una sola plataforma: carga de pólizas con IA, varios países y monedas, vencimientos, siniestros, TCOR y recomendaciones.",
   openGraph: {
     title: "PRISMA · Todo tu programa de seguros en una sola vista",
     description:
-      "Convertimos el caos de los archivos en claridad operativa. Pólizas, vencimientos, TCOR y recomendaciones en una sola vista.",
+      "Convertimos el caos de los archivos en claridad operativa. Pólizas, siniestros, TCOR y recomendaciones de todos tus países en una sola vista.",
     url: "https://www.prisma-latam.com",
     siteName: "PRISMA",
     locale: "es_LA",
